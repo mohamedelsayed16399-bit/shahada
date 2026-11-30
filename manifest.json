@@ -1,1 +1,19 @@
-{"name":"شهادة تقدير ظريفة","short_name":"شهادة","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#fff7e6","theme_color":"#b45309","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "شهادة تقدير ظريفة",
+  "short_name": "شهادة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7e6",
+  "theme_color": "#b45309",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
