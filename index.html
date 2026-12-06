@@ -40,7 +40,7 @@ button.b.s{background:#fde68a;color:#78350f}
 <p class="sub">اعمل شهادة لصاحبك وابعتها صورة على واتساب</p>
 <label for="nm">اسم صاحب الشهادة</label>
 <input id="nm" maxlength="24" placeholder="مثلاً: أحمد" autocomplete="off">
-<button type="button" class="chip" id="rnd" style="width:100%;margin-bottom:10px;padding:12px;font-size:16px;font-weight:700">🎲 فاجئني (تصميم عشوائي)</button>
+<button type="button" class="chip" id="rndSurprise" style="width:100%;margin-bottom:10px;padding:12px;font-size:16px;font-weight:700">🎲 فاجئني (تصميم عشوائي)</button>
 <label>اللقب</label>
 <input id="ts" placeholder="🔎 دوّر على لقب (مثلاً: نوم)" style="margin-bottom:8px">
 <div class="chips" id="titles"></div>
@@ -78,7 +78,7 @@ button.b.s{background:#fde68a;color:#78350f}
 <button class="b" id="dl">نزّل الصورة</button>
 <button class="b" id="lk" style="background:#0ea5e9">انسخ لينك الشهادة 🔗</button>
 <button class="b s" id="rnn" style="background:#0ea5e9;color:#fff">جملة ظريفة عشوائية 💬</button>
-<button class="b s" id="rnd">لقب عشوائي 🎲</button>
+<button class="b s" id="rndTitle">لقب عشوائي 🎲</button>
 <button class="b s" id="rall" style="background:#a855f7;color:#fff">ورّيني حاجة تانية خالص 🎰</button>
 <div class="foot">الصورة بتتعمل على موبايلك ومفيش حاجة بتتبعت لأي سيرفر</div>
 </div>
@@ -306,7 +306,7 @@ KD.forEach(function(t,i){var b=document.createElement("button");b.className="chi
 $("ph").onchange=function(){var f=this.files&&this.files[0];if(!f){PH=null;draw();return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){PH=im;draw();toast("اتضافت الصورة ✔")};im.onerror=function(){toast("الصورة مش مقروءة")};im.src=r.result};r.readAsDataURL(f)};
 function wrap(text,max){var w=text.split(" "),lines=[],cur="";w.forEach(function(x){var t=cur?cur+" "+x:x;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=x}else cur=t});if(cur)lines.push(cur);return lines}
 function serial(n){var h=7;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%90000;return 10000+h}
-$("rnd").onclick=function(){[box,tbox,kbox,bx,px,sbox,shb].forEach(function(c){var k=c.children;if(k.length){var v=k[Math.floor(Math.random()*k.length)];if(c===box)$("ct").value="";v.click()}});toast("🎲 تصميم جديد!")};
+$("rndSurprise").onclick=function(){[box,tbox,kbox,bx,px,sbox,shb].forEach(function(c){var k=c.children;if(k.length){var v=k[Math.floor(Math.random()*k.length)];if(c===box)$("ct").value="";v.click()}});toast("🎲 تصميم جديد!")};
 function draw(){try{savePrefs()}catch(e){}
   var W=1080,H=SZ[sz][1],name=$("nm").value.trim()||"اسم صاحبك",from=$("fr").value.trim(),custom=$("ct").value.trim(),note=$("note").value.trim()||(custom?"لقب معتمد من الشلة بالإجماع":T[sel][1]),C=TH[th];
   var tt=custom||T[sel][0];
@@ -368,7 +368,7 @@ $("share").onclick=function(){addHist();blob(function(b){
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:"عملتلك شهادة 😂 اعمل واحدة لصحابك: "+location.href.split("#")[0]}).catch(function(){})}
   else{$("dl").click();window.open("https://wa.me/?text="+encodeURIComponent("عملتلك شهادة 😂 اعمل واحدة لصحابك: "+location.href.split("#")[0]),"_blank")}
 })};
-$("rnd").onclick=function(){$("ct").value="";sel=Math.floor(Math.random()*T.length);[].forEach.call(box.children,function(c,k){c.classList.toggle("on",k===sel)});draw()};
+$("rndTitle").onclick=function(){$("ct").value="";sel=Math.floor(Math.random()*T.length);[].forEach.call(box.children,function(c,k){c.classList.toggle("on",k===sel)});draw()};
 function mkLink(){var p=[];var n=$("nm").value.trim(),c=$("ct").value.trim(),f=$("fr").value.trim(),no=$("note").value.trim();if(n)p.push("n="+encodeURIComponent(n));if(c)p.push("c="+encodeURIComponent(c));else p.push("t="+sel);if(f)p.push("f="+encodeURIComponent(f));if(no)p.push("m="+encodeURIComponent(no));p.push("s="+th);if(kd)p.push("k="+kd);if(se)p.push("e="+se);if(sh)p.push("j="+sh);if(sz)p.push("z="+sz);if(fo)p.push("y="+fo);var dd=$("dt").value.trim();if(dd)p.push("d="+encodeURIComponent(dd));if($("nsr").checked)p.push("x=1");var gg=$("sg").value.trim();if(gg)p.push("g="+encodeURIComponent(gg));var hh=$("ch").value.trim();if(hh)p.push("h="+encodeURIComponent(hh));if(bs)p.push("b="+bs);if(pt)p.push("p="+pt);return location.href.split("#")[0]+"#"+p.join("&")}
 $("lk").onclick=function(){addHist();var l=mkLink(),t="عملتلك شهادة 😂 افتح اللينك: "+l;if(navigator.share){navigator.share({text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(l).then(function(){toast("اتنسخ اللينك ✔")},function(){toast("انسخ اللينك من شريط العنوان")})}else window.open("https://wa.me/?text="+encodeURIComponent(t))};
 function fromHash(){var h=location.hash.slice(1);if(!h)return;var o={};h.split("&").forEach(function(x){var k=x.split("=");try{o[k[0]]=decodeURIComponent(k[1]||"")}catch(e){}});
