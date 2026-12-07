@@ -385,9 +385,10 @@ function fromHash(){var h=location.hash.slice(1);if(!h)return;var o={};h.split("
 window.addEventListener("hashchange",function(){fromHash();draw()});
 var PK_="shahada_prefs";
 function savePrefs(){try{localStorage.setItem(PK_,JSON.stringify({s:th,y:fo,b:bs,p:pt,e:se,z:sz,f:$("fr").value}))}catch(e){}}
-function loadPrefs(){if(location.hash)return;try{var o=JSON.parse(localStorage.getItem(PK_)||"null");if(!o)return;
-  if(o.s>=0&&o.s<TH.length){th=o.s;setOn(tbox,th)}if(o.y>=0&&o.y<FN.length){fo=o.y;setOn(fbox,fo)}if(o.b>=0&&o.b<BS.length){bs=o.b;setOn(bx,bs)}if(o.p>=0&&o.p<PT.length){pt=o.p;setOn(px,pt)}
-  if(o.e>=0&&o.e<SE.length){se=o.e;setOn(sbox,se)}if(o.z>=0&&o.z<SZ.length){sz=o.z;setOn(zbox,sz)}if(o.f)$("fr").value=String(o.f).slice(0,24)}catch(e){}}
+function loadPrefs(){if(location.hash)return;try{var o=JSON.parse(localStorage.getItem(PK_)||"null");if(!o||typeof o!=="object")return;
+  function ok(v,n){return typeof v==="number"&&isFinite(v)&&v>=0&&v<n}
+  if(ok(o.s,TH.length)){th=o.s;setOn(tbox,th)}if(ok(o.y,FN.length)){fo=o.y;setOn(fbox,fo)}if(ok(o.b,BS.length)){bs=o.b;setOn(bx,bs)}if(ok(o.p,PT.length)){pt=o.p;setOn(px,pt)}
+  if(ok(o.e,SE.length)){se=o.e;setOn(sbox,se)}if(ok(o.z,SZ.length)){sz=o.z;setOn(zbox,sz)}if(o.f)$("fr").value=String(o.f).slice(0,24)}catch(e){}}
 loadPrefs();
 fromHash();
 draw();
