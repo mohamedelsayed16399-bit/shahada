@@ -1,5 +1,5 @@
 // service worker لـshahada — التحديثات توصل للمستخدم على طول، والأوفلاين كامل (الصفحة + الأيقونات)
-const CACHE = 'shahada-v48';
+const CACHE = 'shahada-v49';
 const PREFIX = 'shahada-';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg', './install.js'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
