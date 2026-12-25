@@ -1,5 +1,5 @@
 // service worker لـshahada — التحديثات توصل للمستخدم على طول، والأوفلاين كامل (الصفحة + الأيقونات)
-const CACHE = 'shahada-v49';
+const CACHE = 'shahada-v50';
 const PREFIX = 'shahada-';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg', './install.js'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
@@ -21,6 +21,6 @@ self.addEventListener('fetch', (e) => {
   }
   e.respondWith(
     caches.match(req).then((m) => m || fetch(req).then((res) => { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(req, cp).catch(() => {})); return res; }))
-      .catch(() => caches.match('./index.html'))
+      .catch(() => new Response('offline', { status: 504, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
   );
 });
