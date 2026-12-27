@@ -10,7 +10,7 @@
 <meta property="og:description" content="اكتب اسم صاحبك، اختار اللقب، ونزّل الشهادة صورة وابعتها على واتساب.">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#b45309">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -40,8 +40,65 @@ button.b.s{background:#fde68a;color:#78350f}
 button[onclick^="museExportLS"],button[onclick^="museImportLS"]{min-height:44px;padding:10px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 </style>
 
-</head>
+<link rel="icon" href="icon-192.png" type="image/png"></head>
 <body>
+<!-- playhub-apk-banner:v2 -->
+<style id="playhub-apk-style">
+#playhub-apk-banner{position:relative;z-index:2147483000;display:flex;align-items:stretch;gap:4px;
+ flex:none;width:100%;box-sizing:border-box;margin:0;
+ background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;font-family:system-ui,sans-serif;
+ padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#playhub-apk-banner a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:6px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;
+ line-height:1.25;text-align:center;border-radius:10px}
+#playhub-apk-banner a:active{background:rgba(255,255,255,.18)}
+#playhub-apk-banner button{flex:none;width:48px;min-height:48px;border:0;border-radius:10px;
+ background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="playhub-apk-banner" dir="rtl" role="region" aria-label="تثبيت التطبيق">
+<a href="https://mohamedelsayed16399-bit.github.io/shahada/apk/shahada.apk" download>📲 ثبّت التطبيق على موبايلك (APK)</a>
+<button type="button" aria-label="إخفاء شريط التثبيت">×</button>
+</div>
+<script id="playhub-apk-script">(function(){
+var B=document.getElementById('playhub-apk-banner');if(!B)return;
+function installed(){try{
+ if(sessionStorage.getItem('playhubInstalled')==='1')return true;
+ var cap=window.Capacitor;
+ if(cap&&((cap.isNativePlatform&&cap.isNativePlatform())||cap.Plugins))return true;
+ if(location.protocol==='capacitor:'||location.protocol==='file:')return true;
+ if(document.referrer.indexOf('android-app://')===0){sessionStorage.setItem('playhubInstalled','1');return true;}
+ if(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches)return true;
+ if(navigator.standalone)return true;
+}catch(e){}return false;}
+var shifted=[];
+function unshift(){shifted.forEach(function(el){try{el.style.translate=el.dataset.playhubPrevTranslate||'';delete el.dataset.playhubPrevTranslate;}catch(e){}});shifted=[];}
+function shiftFixed(){
+ var h=B.offsetHeight;if(!h)return;
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===B||B.contains(el)||el.dataset.playhubPrevTranslate!==undefined)continue;
+  var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
+  if(cs.position!=='fixed')continue;
+  var r=el.getBoundingClientRect();
+  if(r.width===0||r.height===0)continue;
+  if(r.width>=innerWidth*0.92&&r.height>=innerHeight*0.85)continue; /* كانفس/خلفية ملء الشاشة */
+  if(r.top<h&&r.bottom>0){el.dataset.playhubPrevTranslate=el.style.translate||'';
+   el.style.translate='0 '+h+'px';shifted.push(el);}
+ }
+}
+function dismiss(){try{sessionStorage.setItem('playhubApkDismissed','1');}catch(e){}
+ unshift();B.remove();var s=document.getElementById('playhub-apk-style');if(s)s.remove();}
+if(installed()||(function(){try{return sessionStorage.getItem('playhubApkDismissed')==='1';}catch(e){return false;}})()){B.remove();return;}
+B.querySelector('button').addEventListener('click',dismiss);
+try{var r0=B.getBoundingClientRect();
+ if(r0.top>0)B.style.marginTop=(-r0.top)+'px';
+ if(r0.left>0){B.style.marginLeft=(-r0.left)+'px';B.style.marginRight=(-(innerWidth-r0.right))+'px';B.style.width='auto';}
+}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shiftFixed);else shiftFixed();
+setTimeout(shiftFixed,600);setTimeout(shiftFixed,1800);
+})();</script>
+<!-- /playhub-apk-banner:v2 -->
+
 <div class="wrap">
 <h1>🏅 شهادة تقدير ظريفة</h1>
 <p class="sub">اعمل شهادة لصاحبك وابعتها صورة على واتساب</p>
@@ -291,7 +348,7 @@ $("bk").onclick=function(){var ns=$("bulk").value.split(/\n|،|,/).map(function(
   ns.forEach(function(n,i){var tid=ids[i%ids.length],b=document.createElement("button");BL.push([n,tid]);b.className="chip";b.style.cssText="display:block;width:100%;margin-top:6px;text-align:right";b.textContent=n+" ← "+T[tid][0];b.onclick=function(){$("nm").value=n;$("ct").value="";sel=tid;[].forEach.call(document.getElementById("titles").children,function(c,k){c.classList.toggle("on",k===sel)});draw();cv.scrollIntoView({behavior:"smooth",block:"center"})};box.appendChild(b)});
   var da=document.createElement("button");da.className="b";da.style.marginTop="10px";da.textContent="نزّل كل الشهادات ("+BL.length+") ⬇️";box.appendChild(da);
   da.onclick=function(){var i=0,keep=[$("nm").value,$("ct").value,sel];da.disabled=true;(function nx(){if(i>=BL.length){$("nm").value=keep[0];$("ct").value=keep[1];sel=keep[2];setOn($("titles"),sel);draw();da.disabled=false;toast("خلصت ✔ نزلت "+BL.length+" شهادة");return}
-    var p=BL[i];$("nm").value=p[0];$("ct").value="";sel=p[1];draw();var k=++i;blob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="shahada-"+k+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(nx,500)})})()};
+    var p=BL[i];$("nm").value=p[0];$("ct").value="";sel=p[1];draw();var k=++i;blob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="shahada-"+k+".jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(nx,500)})})()};
   var cp=document.createElement("button");cp.className="b s";cp.style.marginTop="8px";cp.textContent="انسخ القايمة للجروب 📋";box.appendChild(cp);
   var cl=document.createElement("button");cl.className="b s";cl.style.marginTop="8px";cl.textContent="انسخ لينك كل واحد 🔗";box.appendChild(cl);
   cl.onclick=function(){var keep=[$("nm").value,$("ct").value,sel],out=BL.map(function(p){$("nm").value=p[0];$("ct").value="";sel=p[1];return p[0]+" ← "+T[p[1]][0]+"\n"+mkLink()});$("nm").value=keep[0];$("ct").value=keep[1];sel=keep[2];draw();var t="🏆 شهادات الشلة:\n\n"+out.join("\n\n");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("اتنسخت لينكات "+BL.length+" ✔")},function(){toast("انسخها يدوي")});else toast("انسخها يدوي")};
@@ -364,14 +421,14 @@ function draw(){try{savePrefs()}catch(e){}
   ctx.fillStyle=C.sub;ctx.globalAlpha=.8;ctx.font="26px "+F;ctx.fillText("mohamedelsayed16399-bit.github.io/shahada",W/2,1282);ctx.globalAlpha=1;ctx.restore();
 }
 ["nm","fr","note","ct","ch","dt","sg"].forEach(function(i){$(i).oninput=draw});$("nsr").onchange=draw;
-function blob(cb){cv.toBlob(cb,"image/png")}
+function blob(cb){cv.toBlob(cb,"image/jpeg",0.88)}
 var HK="shahada_hist";
 function addHist(){try{var n=$("nm").value.trim();if(!n)return;var l=mkLink().split("#")[1],h=JSON.parse(localStorage.getItem(HK)||"[]").filter(function(x){return x.l!==l});h.unshift({n:n,t:$("ct").value.trim()||T[sel][0],l:l});localStorage.setItem(HK,JSON.stringify(h.slice(0,8)));showHist()}catch(e){}}
 function showHist(){var b=$("hist"),h=[];try{h=JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){}b.innerHTML="";if(!h.length)return;var t=document.createElement("label");t.textContent="🕘 آخر شهاداتك (دوس تفتحها تاني)";b.appendChild(t);h.forEach(function(x){var c=document.createElement("button");c.className="chip";c.style.cssText="display:block;width:100%;margin-top:6px;text-align:right";c.textContent=x.n+" ← "+x.t;c.onclick=function(){location.hash=x.l;window.scrollTo({top:0,behavior:"smooth"})};b.appendChild(c)});var cl=document.createElement("button");cl.className="chip";cl.style.cssText="margin-top:8px";cl.textContent="مسح السجل";cl.onclick=function(){try{localStorage.removeItem(HK)}catch(e){}showHist()};b.appendChild(cl)}
 showHist();
-$("dl").onclick=function(){addHist();blob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="shahada.png";document.body.appendChild(a);a.click();a.remove();toast("اتنزلت ✔")})};
+$("dl").onclick=function(){addHist();blob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="shahada.jpg";document.body.appendChild(a);a.click();a.remove();toast("اتنزلت ✔")})};
 $("share").onclick=function(){addHist();blob(function(b){
-  var f=new File([b],"shahada.png",{type:"image/png"});
+  var f=new File([b],"shahada.jpg",{type:"image/jpeg"});
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:"عملتلك شهادة 😂 اعمل واحدة لصحابك: "+location.href.split("#")[0]}).catch(function(){})}
   else{$("dl").click();window.open("https://wa.me/?text="+encodeURIComponent("عملتلك شهادة 😂 اعمل واحدة لصحابك: "+location.href.split("#")[0]),"_blank")}
 })};
@@ -424,11 +481,5 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader(
 </div>
 <script src="./install.js" defer></script>
 
-<!-- apk-install-btn:v1 -->
-<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
-<a href="https://mohamedelsayed16399-bit.github.io/shahada/apk/shahada.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
-<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
-</div>
-<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
 </body>
 </html>
